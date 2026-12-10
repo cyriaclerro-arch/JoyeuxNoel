@@ -1,0 +1,124 @@
+/* =====================================================
+   ✏️ À PERSONNALISER (voir aussi le <script> en bas)
+   ===================================================== */
+:root{
+  --nuit1:#070b1f; --nuit2:#14204a; --or:#e8c15a; --rouge:#a3151f; --vert:#1f5a3a;
+  --parchemin:#ecd9a6; --encre:#3a2312;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'IM Fell English',Georgia,serif; color:#fff; overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 120%,#2a3b7a 0%,var(--nuit2) 35%,var(--nuit1) 80%) fixed;
+}
+#neige{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+/* étoiles */
+.etoiles{position:fixed;inset:0;z-index:0}
+.etoiles i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:scint 3s infinite ease-in-out}
+@keyframes scint{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.8)}}
+
+/* lune */
+.lune{position:fixed;top:6%;right:8%;width:90px;height:90px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 35% 35%,#fffbe8,#f1e3a8 60%,#cdbb7a);
+  box-shadow:0 0 60px 20px rgba(255,244,190,.35);animation:flotte 8s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-12px)}}
+
+/* pages */
+.page{position:relative;z-index:10;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 16px}
+.page.active{display:flex;animation:apparait 1.2s ease both}
+@keyframes apparait{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- PAGE 1 ---------- */
+h1.titre{font-family:'UnifrakturCook',cursive;font-size:clamp(2.4rem,8vw,5rem);text-align:center;
+  background:linear-gradient(180deg,#fff3c2,var(--or) 55%,#a87a1e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.6));margin-bottom:10px}
+.sous{font-style:italic;font-size:1.25rem;color:#d9e1ff;margin-bottom:34px;text-align:center}
+
+/* cadeau 3D */
+.scene{width:140px;height:140px;perspective:700px;margin:10px 0 34px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:tourne 12s linear infinite}
+@keyframes tourne{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.face{position:absolute;width:140px;height:140px;border:2px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:3.2rem;
+  background:
+   linear-gradient(90deg,transparent 43%,var(--or) 43%,var(--or) 57%,transparent 57%),
+   linear-gradient(0deg,transparent 43%,var(--or) 43%,var(--or) 57%,transparent 57%),
+   var(--rouge);box-shadow:inset 0 0 30px rgba(0,0,0,.45)}
+.f1{transform:translateZ(70px)}.f2{transform:rotateY(90deg) translateZ(70px)}
+.f3{transform:rotateY(180deg) translateZ(70px)}.f4{transform:rotateY(-90deg) translateZ(70px)}
+.f5{transform:rotateX(90deg) translateZ(70px)}.f6{transform:rotateX(-90deg) translateZ(70px)}
+.ombre{width:130px;height:20px;margin:-30px 0 30px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:omb 12s infinite}
+@keyframes omb{50%{transform:scale(1.1)}}
+
+.carte{background:rgba(10,16,40,.55);border:1px solid rgba(232,193,90,.5);border-radius:18px;padding:30px 26px;max-width:440px;width:100%;
+  backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(232,193,90,.08);text-align:center}
+.carte label{display:block;font-size:1.3rem;margin-bottom:16px;color:#ffeeb0}
+input[type=text]{width:100%;padding:14px 16px;font:inherit;font-size:1.3rem;text-align:center;border-radius:10px;
+  border:2px solid var(--or);background:rgba(255,255,255,.95);color:var(--encre);outline:none;transition:.3s}
+input[type=text]:focus{box-shadow:0 0 0 5px rgba(232,193,90,.35)}
+select{width:100%;padding:14px 16px;font:inherit;font-size:1.2rem;text-align:center;text-align-last:center;border-radius:10px;
+  border:2px solid var(--or);background:rgba(255,255,255,.95);color:var(--encre);outline:none;cursor:pointer;transition:.3s}
+select:focus{box-shadow:0 0 0 5px rgba(232,193,90,.35)}
+.erreur{color:#ff9a9a;min-height:1.4em;margin-top:8px;font-style:italic}
+button.bouton{margin-top:18px;font-family:'Cinzel Decorative',serif;font-size:1.05rem;padding:14px 30px;border:none;border-radius:40px;cursor:pointer;
+  color:#fff;background:linear-gradient(180deg,#d1303b,var(--rouge));box-shadow:0 6px 0 #5e0b12,0 12px 24px rgba(0,0,0,.45);transition:.15s}
+button.bouton:hover{transform:translateY(-2px)}button.bouton:active{transform:translateY(4px);box-shadow:0 2px 0 #5e0b12}
+
+/* ---------- PAGE 2 ---------- */
+#page2{justify-content:flex-start;padding-top:40px;padding-bottom:80px}
+.perspective{perspective:1400px;width:100%;max-width:760px}
+.rouleau{transform-style:preserve-3d;transition:transform .15s ease-out}
+.baton{height:34px;border-radius:17px;position:relative;z-index:3;
+  background:linear-gradient(180deg,#8a5a2b,#4a2c10 60%,#2f1a08);box-shadow:0 8px 14px rgba(0,0,0,.55)}
+.baton::before,.baton::after{content:"";position:absolute;top:-6px;width:26px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4d27a,#a67b1d);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.baton::before{left:-14px}.baton::after{right:-14px}
+.papier-wrap{overflow:hidden;max-height:0;animation:deroule 3.2s .4s cubic-bezier(.2,.7,.2,1) forwards;transform-origin:top;margin:-6px 18px 0;position:relative;z-index:2}
+@keyframes deroule{from{max-height:0}to{max-height:4000px}}
+.papier{
+  color:var(--encre);padding:44px 40px 50px;line-height:1.75;font-size:1.22rem;position:relative;
+  background:
+    radial-gradient(ellipse at 15% 8%,rgba(150,95,30,.35),transparent 40%),
+    radial-gradient(ellipse at 90% 30%,rgba(120,70,20,.3),transparent 38%),
+    radial-gradient(ellipse at 20% 85%,rgba(130,80,25,.35),transparent 42%),
+    radial-gradient(ellipse at 85% 95%,rgba(110,60,15,.4),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(90,55,15,.05) 0 2px,transparent 2px 5px),
+    var(--parchemin);
+  box-shadow:inset 0 0 70px rgba(110,65,15,.55),0 24px 50px rgba(0,0,0,.6);
+  border-left:4px solid rgba(90,50,10,.25);border-right:4px solid rgba(90,50,10,.25);
+}
+.papier h2{font-family:'UnifrakturCook',cursive;font-size:clamp(2rem,6vw,3rem);text-align:center;color:var(--rouge);line-height:1.15;margin-bottom:6px;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
+.papier .ornement{text-align:center;color:#8a5a1a;letter-spacing:10px;margin:6px 0 20px;font-size:1.2rem}
+.papier p{margin-bottom:1.1em;text-align:justify;opacity:0;transform:translateY(14px);animation:ecrit .9s forwards}
+.papier p.salut{font-weight:bold;font-size:1.45rem;text-align:left}
+.papier p.salut span{font-family:'UnifrakturCook',cursive;color:var(--rouge);font-size:1.8rem}
+.papier p:first-of-type::first-letter,.lettrine::first-letter{font-family:'UnifrakturCook',cursive;float:left;font-size:4.2rem;line-height:.8;padding:6px 10px 0 0;color:var(--rouge)}
+@keyframes ecrit{to{opacity:1;transform:none}}
+
+/* photo */
+.cadre-photo{margin:26px auto 30px;width:min(340px,86%);padding:14px;transform:rotate(-2.5deg);position:relative;
+  background:linear-gradient(135deg,#f4d27a,#a67b1d 50%,#e8c15a);box-shadow:0 14px 28px rgba(0,0,0,.5);opacity:0;animation:ecrit 1s forwards;transition:transform .5s}
+.cadre-photo:hover{transform:rotate(0) scale(1.04)}
+.cadre-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:sepia(.35) contrast(1.05);border:3px solid #5a3710}
+.cadre-photo::after{content:"✦";position:absolute;top:-16px;left:-12px;font-size:2rem;color:var(--rouge);text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.legende{text-align:center;font-style:italic;margin-top:8px;color:#4a2c10}
+
+.signature{text-align:right;font-family:'UnifrakturCook',cursive;font-size:1.9rem;color:var(--rouge);margin-top:26px;opacity:0;animation:ecrit 1s forwards}
+
+/* sceau de cire */
+.sceau{width:84px;height:84px;border-radius:50%;margin:24px auto 0;display:flex;align-items:center;justify-content:center;font-size:2.3rem;
+  background:radial-gradient(circle at 35% 30%,#e03a45,var(--rouge) 55%,#5e0b12);box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 0 14px rgba(0,0,0,.5);
+  border:4px dashed rgba(255,255,255,.18);animation:pouls 2.5s infinite;opacity:0;animation-fill-mode:forwards}
+@keyframes pouls{0%,100%{transform:scale(1) rotate(-6deg);opacity:1}50%{transform:scale(1.08) rotate(6deg);opacity:1}}
+
+/* boules 3D flottantes autour */
+.boule{position:fixed;z-index:5;width:46px;height:46px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff,var(--c) 35%,#000 140%);box-shadow:0 8px 14px rgba(0,0,0,.5);animation:pend var(--t) ease-in-out infinite;transform-origin:50% -80px}
+.boule::before{content:"";position:absolute;top:-10px;left:18px;width:10px;height:10px;background:linear-gradient(90deg,#e8c15a,#7a5a10);border-radius:2px}
+@keyframes pend{0%,100%{transform:rotate(-14deg) translateZ(0)}50%{transform:rotate(14deg) translateZ(40px)}}
+
+/* boutons fixes */
+.son{position:fixed;bottom:18px;right:18px;z-index:100;width:56px;height:56px;border-radius:50%;border:2px solid var(--or);cursor:pointer;
+  background:rgba(10,16,40,.8);color:#fff;font-size:1.5rem;backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(0,0,0,.5);transition:.2s}
+.son:hover{transform:scale(1.1) rotate(8deg)}
+.rejouer{margin:34px auto 0;display:block}
+@media(max-width:560px){.papier{padding:32px 20px 38px;font-size:1.08rem}.boule{display:none}}

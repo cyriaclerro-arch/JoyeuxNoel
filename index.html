@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joyeux Noël, noble compagnon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="etoiles" id="etoiles"></div>
+    <div class="lune"></div>
+    <canvas id="neige"></canvas>
+    <button class="son" id="btnSon" title="Musique" aria-label="Activer ou couper la musique">🔔</button>
+    <audio id="mp3" loop></audio>
+
+    <!-- ============ PAGE 1 : LE NOM ============ -->
+    <section class="page active" id="page1">
+    <h1 class="titre">Joyeux Noël</h1>
+    <p class="sous">Un message t'attend, noble voyageur…</p>
+
+    <div class="scene"><div class="cube">
+        <div class="face f1">🎁</div><div class="face f2">⭐</div><div class="face f3">🎄</div>
+        <div class="face f4">❄️</div><div class="face f5"></div><div class="face f6"></div>
+    </div></div>
+    <div class="ombre"></div>
+
+    <form class="carte" id="formNom" autocomplete="off">
+        <label for="nom">Dis-moi ton nom, ô valeureux compagnon :</label>
+        <input type="text" id="nom" maxlength="30" placeholder="Ton nom ici…" required>
+        <label for="role" style="margin-top:22px">Quel est ton rang dans le royaume ?</label>
+        <select id="role" required>
+        <option value="" disabled selected>— Choisis dans la liste —</option>
+        <option value="filleule">🌱 Filleul(e)</option>
+        <option value="parrain">🛡️ Parrain / Marraine</option>
+        <option value="condisciple">📚 Condisciple</option>
+        </select>
+        <div class="erreur" id="erreur"></div>
+        <button class="bouton" type="submit">🕯️ Ouvrir le parchemin</button>
+    </form>
+    </section>
+
+    <!-- ============ PAGE 2 : LE PARCHEMIN ============ -->
+    <section class="page" id="page2">
+    <div class="perspective">
+        <div class="rouleau" id="rouleau">
+        <div class="baton"></div>
+        <div class="papier-wrap">
+            <div class="papier" id="papier">
+            <h2>Joyeux Noël !</h2>
+            <div class="ornement">❦ ✦ ❦</div>
+            <div id="contenu"></div>
+            </div>
+        </div>
+        <div class="baton" style="margin-top:-6px"></div>
+        </div>
+    </div>
+    <button class="bouton rejouer" id="btnRejouer">↩ Revenir au château</button>
+    </section>
+
+</body>
+</html>
