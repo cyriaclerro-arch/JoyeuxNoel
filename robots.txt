@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cyriaclerro11-cmyk.github.io/<nom-du-depot>/sitemap.xml
