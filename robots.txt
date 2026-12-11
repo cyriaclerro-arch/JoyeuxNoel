@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cyriaclerro11-cmyk.github.io/JoyeuxNoel/sitemap.xml
+Sitemap: https://cyriaclerro11-arch.github.io/JoyeuxNoel/sitemap.xml
